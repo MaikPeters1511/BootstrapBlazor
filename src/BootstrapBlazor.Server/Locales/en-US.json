@@ -1621,6 +1621,8 @@
     "HeaderTemplateTitle": "Header Template",
     "IconIntro": "Show icon in header",
     "IconTitle": "Icon",
+    "NoAnimationIntro": "Set <code>IsAnimation=\"false\"</code> to open and close the panels at once, without an animation",
+    "NoAnimationTitle": "Without animation",
     "ItemsIntro": "The <code>CollapseItems</code> is set by conditional logic",
     "ItemsTitle": "Dynamic updates",
     "SubTitle": "The content area is contained by the collapsed panel",
