@@ -30,7 +30,7 @@
             }
 
             .row {
-                margin-inline-start: 1rem;
+                margin-inline-start: calc(1rem + var(--bs-gutter-x) * .5);
                 flex: 1;
                 width: 1%;
                 min-width: 0;
@@ -43,7 +43,7 @@
                     position: absolute;
                     top: 1rem;
                     bottom: 0;
-                    left: -0.5rem;
+                    left: calc(-.5rem - var(--bs-gutter-x) * .5);
                 }
             }
         }

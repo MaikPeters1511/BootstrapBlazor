@@ -10,7 +10,7 @@ namespace UnitTest.Misc;
 
 public class BootstrapAssetsTest
 {
-    private const string ExpectedVersion = "6.0.0-alpha.1";
+    private const string ExpectedVersion = "6.0.0-alpha.2";
 
     private static string GetProjectRoot()
     {
@@ -48,11 +48,24 @@ public class BootstrapAssetsTest
     [Fact]
     public void BootstrapMinCss_Ok()
     {
-        // the minified css of 6.0.0-alpha.1 ships without a version banner
+        // the minified css of Bootstrap 6 ships without a version banner
         // offcanvas was replaced by drawer in Bootstrap 6
         var content = File.ReadAllText(GetBootstrapPath("css", "bootstrap.min.css"));
         Assert.Contains(".drawer", content);
         Assert.DoesNotContain(".offcanvas", content);
+    }
+
+    [Fact]
+    public void CssBundler_Inputs_ContainBootstrap()
+    {
+        // an incremental build has to create the bundle again when only the Bootstrap css or the file list changes
+        var targets = File.ReadAllText(Path.Combine(GetProjectRoot(), "src", "BootstrapBlazor", "Directory.Build.targets"));
+        var inputs = Regex.Match(targets, "<Target Name=\"CssBundler\"[^>]*Inputs=\"([^\"]*)\"").Groups[1].Value;
+
+        Assert.Contains("$(StyleFile)", inputs);
+        Assert.Contains("$(BootstrapOriginStyleFile)", inputs);
+        Assert.Contains("bundler.json", inputs);
+        Assert.Contains("<BootstrapOriginStyleFile>$(MSBuildThisFileDirectory)wwwroot/core/bootstrap/css/bootstrap.min.css</BootstrapOriginStyleFile>", targets);
     }
 
     [Fact]
@@ -745,6 +758,28 @@ public class BootstrapAssetsTest
         var content = ReadSource("src", "BootstrapBlazor.Server", "Components", "Components", "Header.razor.css");
         Assert.Matches(@"\.btn-bd-download\s*\{[^}]*background-color: transparent;", content);
         Assert.Matches(@"::deep \.bb-theme-mode \.dropdown-toggle\s*\{[^}]*background-color: transparent;", content);
+    }
+
+    [Theory]
+    [InlineData(@"\.tag > \.btn-close", "src", "BootstrapBlazor", "Components", "Tag", "Tag.razor.scss")]
+    [InlineData(@"\.btn-close", "src", "BootstrapBlazor", "Components", "Button", "SlideButton.razor.scss")]
+    [InlineData(@"\.btn-close", "src", "BootstrapBlazor.Server", "Components", "Components", "ThemeChooser.razor.css")]
+    public void CloseButton_OnColoredSurface_InheritsColor(string selector, params string[] segments)
+    {
+        // since alpha.2 .btn-close uses the body color, only .alert and .toast-header inherit the text color
+        var content = ReadSource(segments);
+        Assert.Matches($@"{selector}\s*\{{[^}}]*\bcolor: inherit;", content);
+    }
+
+    [Theory]
+    [InlineData("EditorForm")]
+    [InlineData("SearchForm")]
+    public void GroupBoxVerticalLegend_RowSpacing_Ok(string component)
+    {
+        // since alpha.2 columns have no gutter padding any more, the margin of the row keeps the content away from the divider
+        var content = ReadSource("src", "BootstrapBlazor", "Components", component, $"{component}.razor.scss");
+        Assert.Contains("margin-inline-start: calc(1rem + var(--bs-gutter-x) * .5);", content);
+        Assert.Contains("left: calc(-.5rem - var(--bs-gutter-x) * .5);", content);
     }
 
     [Fact]

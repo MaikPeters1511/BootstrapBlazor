@@ -1,7 +1,7 @@
 # Backlog: Bootstrap-6-Migration
 
 Stand: 2026-11-14, `main` = `f7ccac576` (PR #1 bis #3 im Fork gemergt).
-Bootstrap-Version: `6.0.0-alpha.1`. Lokaler Teststand: 2811 von 2813 (Release), die zwei Fehlschläge sind `JSModuleExtensionsTest.LoadModule_Ok` und `JSModuleTest.JSModule_JSException` (`#if DEBUG`).
+Bootstrap-Version: `6.0.0-alpha.2` (siehe Abschnitt I). Lokaler Teststand: 2811 von 2813 (Release), die zwei Fehlschläge sind `JSModuleExtensionsTest.LoadModule_Ok` und `JSModuleTest.JSModule_JSException` (`#if DEBUG`).
 
 **Legende** – Priorität: P1 vor einem Upstream-PR klären, P2 bald, P3 bei Gelegenheit. Aufwand: S unter 1 h, M einige Stunden, L ein Tag oder mehr.
 
@@ -30,7 +30,7 @@ Bootstrap-Version: `6.0.0-alpha.1`. Lokaler Teststand: 2811 von 2813 (Release), 
 | E1 | ~~Dialog: `OnClosingAsync` bei Escape und Hintergrundklick~~ erledigt 2026-11-14 | P2 | M |
 | E2 | ~~Dialog: `dialog-instant` geht beim Re-Render verloren~~ erledigt 2026-11-15 | P3 | S |
 | E3 | ~~Carousel: `AutoPlayAfterManually` nach Hover~~ erledigt 2026-11-15 | P3 | S |
-| F1 | Wechsel auf neue Bootstrap-6-Alphas und die stabile Version (am 2026-11-15 geprüft: noch keine neuere Version) | P3 | M |
+| F1 | Wechsel auf neue Bootstrap-6-Alphas und die stabile Version (auf `6.0.0-alpha.2` am 2026-12-07, siehe I; bleibt für weitere Versionen offen) | P3 | M |
 | G1 | ~~Breadcrumb ohne Trenner~~ erledigt 2026-11-16 | P1 | S |
 | G2 | ~~Menü „alle aufklappen“ (`IsExpandAll`) wirkungslos~~ erledigt 2026-11-16 | P1 | S |
 | G3 | ~~Browser-Mindestversionen von Bootstrap 6 in README und CHANGELOG nennen~~ erledigt 2026-11-16 | P1 | S |
@@ -497,3 +497,25 @@ Quelle: `https://getbootstrap.com/docs/6.0/getting-started/install/` und die Sei
 - **Nicht geprüft:** das Verhalten bei `prefers-reduced-motion: reduce` (im Pane nicht umschaltbar; laut Bootstrap sind Shake, Pop und Lift dann aus), das helle Design.
 - Ursprüngliche Beschreibung:
 - `hover-lift`, Motion-Klassen und Transitions kommen mit dem Bundle; BB-Code ist nicht nötig. Nur eine Demo-Seite (zum Beispiel unter „Utilities“) könnte sie zeigen.
+
+---
+
+## I – Update auf Bootstrap 6.0.0-alpha.2 (2026-12-07)
+
+**Geändert:** Die vier Dateien in `wwwroot/core/bootstrap` stammen jetzt aus dem npm-Paket `bootstrap@6.0.0-alpha.2` (veröffentlicht 2026-11-23). Quellen: Release Notes `v6.0.0-alpha.2` und der Abschnitt „Alpha 2 changes“ im Migrationsleitfaden.
+
+**Was die App betrifft:**
+- **Grid:** `.row` nutzt `gap`, Spalten haben kein Gutter-Padding mehr. Vergleich von 154 Demo-Seiten (1280 px) vorher/nachher: 400 Zeilen, kein anderer Umbruch, kein Überlauf. Acht Seiten sind 64 bis 104 px kürzer, weil die erste Spalte in `.card-body` früher 8 px zusätzlichen Abstand oben hatte. Bei 400 px waren die Überläufe mit alpha.1-CSS und alpha.2-CSS gleich.
+- **Senkrechte Legende** in `EditorForm`/`SearchForm`: Abstand zur Trennlinie hing am Spalten-Padding, jetzt über den Rand der Zeile.
+- **Schließen-Button:** nutzt die Textfarbe der Seite statt der Umgebung (Ausnahmen `.alert`, `.toast-header`). `Tag`, `SlideButton` und die Themenauswahl der Demo setzen `color: inherit`.
+- **Browser:** mindestens Chrome/Edge 138, Firefox 147, Safari 26 (README und CHANGELOG angepasst).
+- **Build-Fehler gefunden:** `CssBundler` hatte nur das BB-CSS als Eingabe. Ein Tausch der Bootstrap-Dateien erzeugte das Bundle nicht neu. Jetzt zählen auch `bootstrap.min.css` und `bundler.json`.
+
+**Nicht betroffen:** umbenannte Deckkraft-Klassen, `Chips` (jetzt `Combobox`) und die entfernten Tokens werden nirgends gebraucht; `--bs-table-striped-bg`/`-hover-bg` setzt und liest BB selbst.
+
+**Offen (nicht Teil des Updates):**
+| ID | Task | Prio | Aufwand |
+| --- | --- | --- | --- |
+| I1 | `Tag` hat seit der Migration auf Bootstrap 6 keine Hintergrund- und Textfarbe: `--bs-alert-bg` gibt es nur auf `.alert`, `Tag` rendert `tag theme-*` | P2 | S |
+| I2 | Motronic-Theme: `--bs-info-fg` ist Cyan, `--bs-info-bg` violett (z. B. Text und Segmente der Passwortstärke) | P4 | S |
+| I3 | Neue Bausteine prüfen: `.dialog-2xl`, `.collapse-instant`, `data-bs-hash` für Tabs und Collapse, `Combobox` | P4 | M |

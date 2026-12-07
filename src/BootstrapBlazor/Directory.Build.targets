@@ -8,6 +8,7 @@
     <BootstrapOriginJsFile>$(MSBuildThisFileDirectory)wwwroot/core/bootstrap/js/bootstrap.bundle.min.js</BootstrapOriginJsFile>
     <BootstrapTargetJsFile>$(MSBuildThisFileDirectory)wwwroot/js/bootstrap.blazor.bundle.min.js</BootstrapTargetJsFile>
     <StyleFile>$(MSBuildThisFileDirectory)wwwroot/css/bootstrapblazor.min.css</StyleFile>
+    <BootstrapOriginStyleFile>$(MSBuildThisFileDirectory)wwwroot/core/bootstrap/css/bootstrap.min.css</BootstrapOriginStyleFile>
     <BundleStyleFile>$(MSBuildThisFileDirectory)wwwroot/css/bootstrap.blazor.bundle.min.css;$(MSBuildThisFileDirectory)wwwroot/css/bootstrap.blazor.bundle.rtl.min.css</BundleStyleFile>
   </PropertyGroup>
 
@@ -53,7 +54,7 @@ else
     <ConvertBootstrapJs Source="$(BootstrapOriginJsFile)" Destination="$(BootstrapTargetJsFile)" />
   </Target>
 
-  <Target Name="CssBundler" AfterTargets="CopyJs" Condition="'$(TargetFramework)' == '$(RunTargetFramework)'" Inputs="$(StyleFile)" Outputs="$(BundleStyleFile)">
+  <Target Name="CssBundler" AfterTargets="CopyJs" Condition="'$(TargetFramework)' == '$(RunTargetFramework)'" Inputs="$(StyleFile);$(BootstrapOriginStyleFile);$(MSBuildThisFileDirectory)bundler.json" Outputs="$(BundleStyleFile)">
     <Message Text="Bundler min css ..." Importance="high"></Message>
     <Exec Command="dotnet tool restore"></Exec>
     <Exec Command="dotnet css-bundler $(MSBuildThisFileDirectory)bundler.json"></Exec>
