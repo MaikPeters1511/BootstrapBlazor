@@ -518,4 +518,13 @@ Quelle: `https://getbootstrap.com/docs/6.0/getting-started/install/` und die Sei
 | --- | --- | --- | --- |
 | I1 | ~~`Tag` hat seit der Migration auf Bootstrap 6 keine Hintergrund- und Textfarbe: `--bs-alert-bg` gibt es nur auf `.alert`, `Tag` rendert `tag theme-*`~~ erledigt 2026-12-07: Farben aus `--bs-theme-*` wie bei `.alert` | P2 | S |
 | I2 | ~~Motronic-Theme: `--bs-info-fg` ist Cyan, `--bs-info-bg` violett~~ erledigt 2026-12-07: `info` durchgängig violett, Kontrast von `Tag` 6,5 (hell) und 7,7 (dunkel) | P4 | S |
-| I3 | Neue Bausteine prüfen: `.dialog-2xl`, `.collapse-instant`, `data-bs-hash` für Tabs und Collapse, `Combobox` | P4 | M |
+| I3 | ~~Neue Bausteine prüfen: `.dialog-2xl`, `.collapse-instant`, `data-bs-hash` für Tabs und Collapse, `Combobox`~~ bewertet 2026-12-07, keine Änderung | P4 | M |
+| I4 | Optional: Parameter an `Collapse`, der die Animation abschaltet (`collapse-instant`) | P4 | S |
+
+### I3 – Neue Bausteine aus alpha.2 – bewertet 2026-12-07
+| Baustein | Befund | Entscheidung |
+| --- | --- | --- |
+| `.dialog-2xl` (1440 px) | `Size.ExtraExtraLarge` rendert `dialog-xxl` von BB: 800 bis 1720 px je nach Fensterbreite, 1440 px ab 1600 px | nicht nötig |
+| `.collapse-instant` | Wirkt nur auf dem `.collapse`-Element. Von aussen gesetzt, entfernt Blazor die Klasse beim nächsten Rendern; `Collapse` hat keinen Parameter dafür | nur mit neuem Parameter nutzbar, optional (I4) |
+| `data-bs-hash` | `Tab` nutzt `bootstrap.Tab` nicht. Bei `Collapse` im Browser geprüft: Der Bereich öffnet sich, die Kopfzeile bleibt `collapsed`, weil BB davon nichts erfährt. Ausserdem sind die IDs erzeugt (`bb_…`) und taugen nicht für Links | nicht verwenden; Links auf Bereiche wären eine eigene BB-Funktion |
+| `Combobox` (ersetzt auch `Chips`) | Weiter reines JavaScript mit versteckten Feldern; mehrere Werte werden jetzt als einzelne Formularfelder gesendet | wie in G15: BB `Select`, `AutoComplete`, `MultiSelect` behalten |
