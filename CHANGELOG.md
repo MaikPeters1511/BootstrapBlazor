@@ -1,24 +1,13 @@
-<h1 align="center">Bootstrap Blazor Component UI Lib</h1>
+# Changelog
 
-<div align="center">
-<h2>A set of enterprise-class UI components based on Bootstrap and Blazor.</h2>
+The latest release notes and complete version history are available on:
 
+- [GitHub Releases](https://github.com/dotnetcore/BootstrapBlazor/releases)
+- [Gitee Releases](https://gitee.com/LongbowEnterprise/BootstrapBlazor/releases)
 
-[![Nuget](https://img.shields.io/nuget/v/BootstrapBlazor.svg?color=red&logo=nuget&logoColor=green)](https://www.nuget.org/packages/BootstrapBlazor/)
-[![Nuget](https://img.shields.io/nuget/dt/BootstrapBlazor.svg?logo=nuget&logoColor=green)](https://www.nuget.org/packages/BootstrapBlazor/)
-[![Commit Date](https://img.shields.io/github/last-commit/ArgoZhang/BootstrapBlazor/main.svg?logo=github&logoColor=green&label=commit)](https://github.com/ArgoZhang/BootstrapBlazor)
+Versioned English and Chinese release notes are available in [`ChangeLogs/`](ChangeLogs/).
 
-</div>
-
----
-
-### 发布周期
-
-- Major version: consistent with Microsoft .NET
-- Minor version: increase by 1 every month
-- patch version: official version will be released every Monday
-
---- 
+[简体中文](CHANGELOG.zh-CN.md)
 
 ## Unreleased
 
@@ -27,6 +16,7 @@
 * feat(Bootstrap): upgrade to v6.0.0-alpha.2
 * fix(Tag): `Color` shows again, the colors come from the theme of Bootstrap 6 like those of `Alert`
 * fix(Motronic): the text and the subtle colors of `info` are purple like its background, they were the cyan of Bootstrap
+* chore: merge `dotnetcore/BootstrapBlazor` main (11.2) into the Bootstrap 6 fork
 * feat(Collapse): new parameter `IsAnimation`, `false` opens and closes the items without an animation (the `collapse-instant` of Bootstrap 6)
 * feat(PasswordStrength): new `PasswordStrength` component based on `bootstrap.Strength`: four segments and a text show the strength of a password field (`InputId`, `MinLength`, `ShowText`, `OnStrengthChanged`)
 * feat(Nav): new parameters `IsOverflow` and `OverflowText`: items that do not fit move into a "More" menu (based on the `NavOverflow` of Bootstrap 6)
@@ -48,38 +38,3 @@
 * there is no separate Bootstrap RTL stylesheet any more
 * Bootstrap 6 uses cascade layers, unlayered css always wins against it; the color utilities `bg-*`, `border-*` and `fg-*` and the spacing, display and visibility utilities (`m*-*`, `p*-*`, `d-*`, `visible`, `invisible`) are `!important` again like in Bootstrap 5 and overriding them in custom css needs `!important` ([#2](https://github.com/MaikPeters1511/BootstrapBlazor/pull/2), [#5](https://github.com/MaikPeters1511/BootstrapBlazor/pull/5), [#6](https://github.com/MaikPeters1511/BootstrapBlazor/pull/6))
 * `OnClosingAsync` is also called when a dialog is closed with Escape or a click on the backdrop, and returning `false` keeps the dialog open ([#7](https://github.com/MaikPeters1511/BootstrapBlazor/pull/7))
-
-## Release 2023-10-16 V7.11.1
-
-### Bugs
-* fix(MenuLink): always active if href equal "/" by @ray-gilbert in https://github.com/dotnetcore/BootstrapBlazor/pull/2204
-* fix(CountUp): not show the Value when set value to 0 by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2236
-* fix(Upload): preview function not work after reupload by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2240
-* bug(Table): can't resize the last column when fixed header by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2266
-
-### Features
-
-* feat(QueryPageOptions): add IsVirtualScroll parameter by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2211
-* feat(Responsive): add ExtraExtraSmall breakpoint by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2215
-* feat(Bootstrap): upgrade to v5.3.2 by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2217
-* feat(DockView): add Reset instance method by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2220
-* feat(Dock): add GetLayoutConfig instance method by @densen2014 in https://github.com/dotnetcore/BootstrapBlazor/pull/2221
-* feat(Table): order of edit pop-up consisitent with table column by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2223
-* feat(ColorPicker): update css adapte InputGroup by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2226
-* feat(Marquee): add Marquee component by @azlis in https://github.com/dotnetcore/BootstrapBlazor/pull/2225
-* feat(Layout): add AllowDragTab on Layout component by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2230
-* feat(MaterialDesign): add TableAdvancedSort icon by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2238
-* feat(BootstrapInputGroupLabel): add ShowRequiredMark parameter by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2242
-* feat(Carousel): add PlayMode parameter by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2252
-* feat(Chart): support change grid line color by @azlis in https://github.com/dotnetcore/BootstrapBlazor/pull/2248
-* feat(InputGroup): compatible Tooltip inside InputGroup by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2254
-* feat(InputGroup): compatible Popover inside InputGroup by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2256
-* feat(InputGroup): compatible Swtich inside InputGroup by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2259
-* feat(Select): add GroupItemTemplate parameter by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2264
-* feat: add stack component by @Vision-Zhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2250
-* feat(InputNumber): add global setting for step by @ArgoZhang in https://github.com/dotnetcore/BootstrapBlazor/pull/2268
-
-## New Contributors
-* @ray-gilbert made their first contribution in https://github.com/dotnetcore/BootstrapBlazor/pull/2204
-
-**Full Changelog**: https://github.com/dotnetcore/BootstrapBlazor/compare/v7.11.0...v7.11.1

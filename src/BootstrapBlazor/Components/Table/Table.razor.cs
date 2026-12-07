@@ -264,13 +264,6 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
     [Parameter]
     public bool ShowColumnWidthTooltip { get; set; }
 
-    /// <summary>
-    /// <para lang="zh">获得/设置 行 Key 回调方法</para>
-    /// <para lang="en">Gets or sets 行 Key callback method</para>
-    /// </summary>
-    //[Parameter]
-    //public Func<TItem, object?>? OnGetRowKey { get; set; }
-
     private string ScrollWidthString => $"width: {ActualScrollWidth}px;";
 
     private string? GetScrollStyleString(bool condition) => condition
@@ -564,7 +557,9 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
     private TableColumnClientStatus _tableColumnStateCache = new();
     private BreakPoint _screenSize;
     private string? _clientTableName;
+    private ColumnLayout[]? _lastColumnLayout;
     private bool _lastIsPopoverToolbarDropdownButtonValue;
+    private bool _reloadColumnStates;
     private bool _resetTable;
     private bool _resetColumnListPopover;
     private bool _resetColumns;
@@ -572,6 +567,18 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
     private bool _updateSortTooltip;
     private bool _shouldScrollTop;
     private bool _invoke;
+
+    private readonly record struct ColumnLayout(
+        string Name,
+        string? Text,
+        int? Width,
+        string? HeaderStyle,
+        string? HeaderClass,
+        string? HeaderCellClass,
+        string? HeaderWrapperClass,
+        bool ShowHeaderTooltip,
+        bool ShowCopyColumn,
+        bool HasHeaderTemplate);
 
     private async Task OnBreakPointChanged(BreakPoint size)
     {
@@ -991,6 +998,14 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
     [Parameter]
     public bool IsAutoScrollTopWhenClickPage { get; set; }
 
+    /// <summary>
+    /// <para lang="zh">获得/设置 是否支持表头右键菜单 默认 false</para>
+    /// <para lang="en">Gets or sets whether to enable the header context menu. Default false</para>
+    /// <para><version>v11.2.1</version></para>
+    /// </summary>
+    [Parameter]
+    public bool ShowHeaderContextMenu { get; set; }
+
     [CascadingParameter]
     private ContextMenuZone? ContextMenuZone { get; set; }
 
@@ -1062,6 +1077,7 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
         {
             _searchFilter = SearchFormItems.ToFilter();
         }
+        _lastSearchItems = SearchItems;
     }
 
     /// <summary>
@@ -1137,6 +1153,22 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
         // 重置搜索表单条件
         _searchItems = null;
 
+        // 未提供 SearchItems 时，仅在参数变为 null 后重建过滤条件。
+        if (!_firstRender && UseSearchForm && (SearchItems is not null || !ReferenceEquals(_lastSearchItems, SearchItems)))
+        {
+            var filter = SearchFormItems.ToFilter();
+            if (_advanceSearchFilter is not null)
+            {
+                _searchFilter = null;
+                _advanceSearchFilter = filter;
+            }
+            else
+            {
+                _searchFilter = filter.Filters.Count > 0 ? filter : null;
+            }
+        }
+        _lastSearchItems = SearchItems;
+
         if (IsExcel)
         {
             IsStriped = false;
@@ -1199,6 +1231,15 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
             return;
         }
 
+        if (_reloadColumnStates)
+        {
+            _reloadColumnStates = false;
+            _tableColumnStateCache = new();
+            await LoadTableColumnStates();
+            StateHasChanged();
+            return;
+        }
+
         if (_invoke)
         {
             var resetColumnListPopover = _resetColumnListPopover;
@@ -1237,8 +1278,14 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
         if (!_loop && IsAutoRefresh && AutoRefreshInterval > 500)
         {
             _loop = true;
-            await LoopQueryAsync();
-            _loop = false;
+            try
+            {
+                await LoopQueryAsync();
+            }
+            finally
+            {
+                _loop = false;
+            }
         }
     }
 
@@ -1332,9 +1379,9 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
         if (_clientTableName != ClientTableName)
         {
             _clientTableName = ClientTableName;
+            _reloadColumnStates = true;
             _resetTable = true;
             _invoke = true;
-            return;
         }
 
         // 检查 ColumnList 显示状态是否改变如果改变重置 ColumnList 渲染模式
@@ -1437,10 +1484,11 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
 
     private async Task LoadTableColumnStates()
     {
-        if (!string.IsNullOrEmpty(ClientTableName))
+        var tableName = ClientTableName;
+        if (!string.IsNullOrEmpty(tableName))
         {
-            var state = await InvokeAsync<TableColumnClientStatus>("getColumnStates", ClientTableName);
-            if (state != null)
+            var state = await InvokeAsync<TableColumnClientStatus>("getColumnStates", tableName);
+            if (state != null && ClientTableName == tableName)
             {
                 _tableColumnStateCache = state;
             }
@@ -1448,7 +1496,11 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
         else if (OnLoadTableColumnClientStatus != null)
         {
             // 恢复持久化列状态配置
-            _tableColumnStateCache = await OnLoadTableColumnClientStatus();
+            var state = await OnLoadTableColumnClientStatus();
+            if (ClientTableName == tableName)
+            {
+                _tableColumnStateCache = state;
+            }
         }
     }
 
@@ -1562,6 +1614,22 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
 
     private async Task OnTableRenderAsync(bool firstRender)
     {
+        ColumnLayout[] columnLayout = DynamicContext == null ? [] : _tableColumnStates.Where(state => state.Visible)
+            .Zip(GetVisibleColumns(), (state, col) => new ColumnLayout(
+                state.Name,
+                col.GetDisplayName(),
+                state.Width,
+                GetHeaderStyleString(col, ActualScrollWidth),
+                GetHeaderClassString(col),
+                GetHeaderCellClassString(col),
+                GetHeaderWrapperClassString(col),
+                col.ShowHeaderTooltip,
+                col.GetShowCopyColumn(),
+                col.HeaderTemplate != null))
+            .ToArray();
+        var columnsChanged = _lastColumnLayout != null && !_lastColumnLayout.SequenceEqual(columnLayout);
+        _lastColumnLayout = columnLayout;
+
         if (firstRender)
         {
             await InvokeVoidAsync("init", Id, Interop, new
@@ -1600,6 +1668,15 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
                     }
                 },
                 EnableKeyboardNavigationCell
+            });
+        }
+        else if (columnsChanged)
+        {
+            await InvokeVoidAsync("updateTableState", Id, new
+            {
+                TableName = ClientTableName,
+                ColumnStates = _tableColumnStates,
+                ResetTable = true
             });
         }
 
@@ -1659,8 +1736,13 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
         {
             AutoRefreshCancelTokenSource ??= new();
             await Task.Delay(AutoRefreshInterval, AutoRefreshCancelTokenSource.Token);
-            await QueryAsync();
-            StateHasChanged();
+
+            // 等待期间 IsAutoRefresh 可能被关闭，此时放弃本次已排队的自动刷新
+            if (IsAutoRefresh)
+            {
+                await QueryAsync();
+                StateHasChanged();
+            }
         }
         catch (TaskCanceledException) { }
     }
@@ -1999,6 +2081,18 @@ public partial class Table<TItem> : ITable, IModelEqualityComparer<TItem> where 
         if (ItemsChanged.HasDelegate)
         {
             await ItemsChanged.InvokeAsync(Rows);
+        }
+    }
+
+    private bool CanTriggerHeaderContextMenu => CanTriggerContextMenu && ShowHeaderContextMenu;
+
+    private bool CanTriggerContextMenu => ContextMenuZone != null;
+
+    private async Task OnContextHeaderMenu(MouseEventArgs e, ITableColumn column)
+    {
+        if (ContextMenuZone != null)
+        {
+            await ContextMenuZone.OnContextMenu(e, column);
         }
     }
 
