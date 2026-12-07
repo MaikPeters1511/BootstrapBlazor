@@ -30,6 +30,14 @@
 - 根据改动执行相关构建或其他验证，报告实际结果和未执行的检查。用户要求预览或验证 UI 确有必要时，可启动站点或打开浏览器。
 - CI 按仓库工作流执行，PR 合并前须通过适用的 CI 检查。
 
+## Bootstrap 6 分支补充规则
+
+本分支（fork）基于 Bootstrap 6。本节仅适用于本分支，与上文“测试约定”冲突时以本节为准。
+
+- 功能开发和缺陷修复采用测试先行：先编写或修改失败的单元测试，再实现，最后运行全部单元测试。
+- 允许并鼓励用 C# 单元测试读取样式、脚本或配置源码做回归检查（见 `test/UnitTest/Misc/BootstrapAssetsTest.cs`）；仍不引入 JavaScript 测试框架。
+- 合并组件库改动前执行 `dotnet build src/BootstrapBlazor -c Release`，确认所有目标框架可编译（PR 检查只编译 .NET 11）。
+
 ## 参考文档（按需读取）
 
 - 排查或更新依赖前，读 [依赖说明](docs/agents/dependencies.md)。
