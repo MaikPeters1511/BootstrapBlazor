@@ -7,6 +7,28 @@ namespace UnitTest.Components;
 
 public class CollapseTest : BootstrapBlazorTestBase
 {
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public async Task IsAnimation_Ok(bool animation, bool instant)
+    {
+        var cut = Context.Render<Collapse>(pb =>
+        {
+            pb.Add(a => a.IsAnimation, animation);
+            pb.Add(a => a.CollapseItems, new RenderFragment(builder =>
+            {
+                builder.OpenComponent<CollapseItem>(0);
+                builder.AddAttribute(1, nameof(CollapseItem.Text), "Item 1");
+                builder.CloseComponent();
+            }));
+        });
+        Assert.Equal(instant, cut.Find(".collapse").ClassList.Contains("collapse-instant"));
+
+        // the class stays when the item is rendered again
+        await cut.InvokeAsync(() => cut.Find(".accordion-button").Click());
+        Assert.Equal(instant, cut.Find(".collapse").ClassList.Contains("collapse-instant"));
+    }
+
     [Fact]
     public void Collapse_Ok()
     {

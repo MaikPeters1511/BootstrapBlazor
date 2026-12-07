@@ -1621,6 +1621,8 @@
     "HeaderTemplateTitle": "Header 模板",
     "IconIntro": "面板标题前置图标",
     "IconTitle": "图标效果",
+    "NoAnimationIntro": "设置 <code>IsAnimation=\"false\"</code> 后面板立即展开和收起，不使用动画",
+    "NoAnimationTitle": "关闭动画",
     "ItemsIntro": "通过条件逻辑设置 <code>CollapseItems</code> 模板",
     "ItemsTitle": "动态更新",
     "SubTitle": "通过折叠面板收纳内容区域",

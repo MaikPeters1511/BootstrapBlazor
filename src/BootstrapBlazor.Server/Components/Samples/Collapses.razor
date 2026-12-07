@@ -175,6 +175,21 @@
     </Collapse>
 </DemoBlock>
 
+<DemoBlock Title="@Localizer["NoAnimationTitle"]" Introduction="@Localizer["NoAnimationIntro"]" Name="NoAnimation">
+    <Collapse IsAnimation="false">
+        <CollapseItems>
+            <CollapseItem Text="@Localizer["Consistency"]">
+                <div>@Localizer["ConsistencyItem1"]</div>
+                <div>@Localizer["ConsistencyItem2"]</div>
+            </CollapseItem>
+            <CollapseItem Text="@Localizer["Feedback"]">
+                <div>@Localizer["FeedbackItem1"]</div>
+                <div>@Localizer["FeedbackItem2"]</div>
+            </CollapseItem>
+        </CollapseItems>
+    </Collapse>
+</DemoBlock>
+
 <AttributeTable Type="typeof(Collapse)" />
 
 <AttributeTable Type="typeof(CollapseItem)" Title="@nameof(CollapseItem)" />

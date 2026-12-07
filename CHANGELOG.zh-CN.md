@@ -27,6 +27,7 @@
 * feat(Bootstrap): 更新 `bootstrap` 到 `v6.0.0-alpha.2`
 * fix(Tag): `Color` 重新生效，颜色与 `Alert` 一样来自 Bootstrap 6 的主题
 * fix(Motronic): `info` 的文字和浅色背景改为与背景色一致的紫色（原为 Bootstrap 的青色）
+* feat(Collapse): 新增参数 `IsAnimation`，设为 `false` 时面板立即展开和收起（Bootstrap 6 的 `collapse-instant`）
 * feat(PasswordStrength): 新增基于 `bootstrap.Strength` 的 `PasswordStrength` 密码强度组件：四段条和文字显示密码输入框的强度（`InputId`、`MinLength`、`ShowText`、`OnStrengthChanged`）
 * feat(Nav): 新增参数 `IsOverflow` 和 `OverflowText`：空间不足时放不下的导航项收进“更多”菜单（基于 Bootstrap 6 的 `NavOverflow`）
 * feat(ScrollSpy): 新增基于 `bootstrap.ScrollSpy` 的 `ScrollSpy` 滚动监听组件：内容滚动时高亮导航中对应的链接（`Target`、`TopMargin`、`RootMargin`、`IsSmoothScroll`、`OnActivate`、`RefreshAsync`）

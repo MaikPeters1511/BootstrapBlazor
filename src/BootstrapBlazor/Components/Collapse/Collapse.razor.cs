@@ -25,7 +25,8 @@ public partial class Collapse
         .AddClass(item.HeaderClass)
         .Build();
 
-    private static string? GetClassString(bool collapsed) => CssBuilder.Default("collapse")
+    private string? GetClassString(bool collapsed) => CssBuilder.Default("collapse")
+        .AddClass("collapse-instant", !IsAnimation)
         .AddClass("show", !collapsed)
         .Build();
 
@@ -56,6 +57,14 @@ public partial class Collapse
     /// </summary>
     [Parameter]
     public bool IsAccordion { get; set; }
+
+    /// <summary>
+    /// <para lang="zh">获得/设置 展开收缩时是否使用动画 默认为 true</para>
+    /// <para lang="en">Gets or sets whether the items expand and collapse with an animation, default is true</para>
+    /// <para><version>11.1.1</version></para>
+    /// </summary>
+    [Parameter]
+    public bool IsAnimation { get; set; } = true;
 
     /// <summary>
     /// <para lang="zh">获得/设置 CollapseItems 模板</para>
