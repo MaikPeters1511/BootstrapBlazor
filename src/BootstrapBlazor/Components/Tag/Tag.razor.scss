@@ -27,6 +27,7 @@
     }
 
     .tag > .btn-close {
+        color: inherit;
         margin-left: var(--bb-tag-btn-close-margin-left);
         width: var(--bb-tag-btn-close-width);
         height: var(--bb-tag-btn-close-height);

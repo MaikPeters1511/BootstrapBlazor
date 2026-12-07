@@ -24,6 +24,7 @@
 
 ### Features
 * feat(Bootstrap): 更新 `bootstrap` 到 `v6.0.0-alpha.1` by @MaikPeters1511 in https://github.com/MaikPeters1511/BootstrapBlazor/pull/1
+* feat(Bootstrap): 更新 `bootstrap` 到 `v6.0.0-alpha.2`
 * feat(PasswordStrength): 新增基于 `bootstrap.Strength` 的 `PasswordStrength` 密码强度组件：四段条和文字显示密码输入框的强度（`InputId`、`MinLength`、`ShowText`、`OnStrengthChanged`）
 * feat(Nav): 新增参数 `IsOverflow` 和 `OverflowText`：空间不足时放不下的导航项收进“更多”菜单（基于 Bootstrap 6 的 `NavOverflow`）
 * feat(ScrollSpy): 新增基于 `bootstrap.ScrollSpy` 的 `ScrollSpy` 滚动监听组件：内容滚动时高亮导航中对应的链接（`Target`、`TopMargin`、`RootMargin`、`IsSmoothScroll`、`OnActivate`、`RefreshAsync`）
@@ -35,8 +36,9 @@
 ### Breaking changes
 * `BreakPoint` 枚举和 `Responsive` 组件的断点阈值与 Bootstrap 6 保持一致：`Large` 从 1024px 开始（原为 992px），`ExtraLarge` 从 1280px 开始（原为 1200px），`ExtraExtraLarge` 从 1536px 开始（原为 1400px）；`dialog-xxl` 的宽度不变
 * 组件内部使用的间距类已按 Bootstrap 6 的 12 级间距刻度调整（`ms-3` 现为 0.5rem，原为 1rem），映射关系：`2` -> `3`、`3` -> `5`、`4` -> `7`、`5` -> `12`（`1` 不变），组件外观保持不变；您自己标记中的 `m*`、`p*`、`gap-*`、`g-*` 需要按同样方式调整
-* Bootstrap 6 需要 Chrome 和 Edge 130、Firefox 132、Safari 18 及以上版本（macOS、iOS、iPadOS），不再提供回退、前缀或 polyfill；更旧的浏览器无法解析颜色，页面显示不正确
+* Bootstrap 6 需要 Chrome 和 Edge 138、Firefox 147、Safari 26 及以上版本（macOS、iOS、iPadOS），不再提供回退、前缀或 polyfill；更旧的浏览器无法解析颜色，页面显示不正确
 * Bootstrap 6 重命名了大量样式，按 Bootstrap 5 编写的代码需要调整（`btn-primary` -> `btn-solid theme-primary`，`text-danger` -> `fg-danger`，`col-sm-6` -> `sm:col-6`，`dropdown-menu` -> `menu`，`modal-body` -> `dialog-body`），详见 `README.zh-CN.md` 中的 “Bootstrap 版本” 章节
+* Bootstrap 6.0.0-alpha.2：`.row` 使用 css `gap`，列不再有 gutter 内边距，行不再有负外边距（`g-*`、`gx-*`、`gy-*` 保持不变）。透明度工具类改名（`bg-20` -> `bg-opacity-20`，`fg`、`border`、`underline` 同理），`.chip-input` 和 `Chips` 插件由 `Combobox` 取代
 * `Modal` 组件渲染为原生 `<dialog>` 元素
 * `Menu`、`Drawer`、`Switch` / `NullSwitch` 以及 `Table` 的卡片视图的样式类名改为 `bb-menu`、`bb-drawer`、`bb-switch`（`bb-switch-core`、`bb-switch-label`）与 `bb-table-card`，因为 Bootstrap 6 自带了与旧类名同名的样式（[#1](https://github.com/MaikPeters1511/BootstrapBlazor/pull/1)、[#2](https://github.com/MaikPeters1511/BootstrapBlazor/pull/2)、[#3](https://github.com/MaikPeters1511/BootstrapBlazor/pull/3)）
 * `InputUpload`：`BrowserButtonClass` 与 `DeleteButtonClass` 默认值改为 `btn-solid theme-primary` 与 `btn-solid theme-danger`
