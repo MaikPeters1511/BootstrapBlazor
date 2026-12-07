@@ -783,6 +783,17 @@ public class BootstrapAssetsTest
     }
 
     [Fact]
+    public void TagScss_Colors_FromTheme()
+    {
+        // Bootstrap 6 sets --bs-alert-* on .alert only, a tag gets its colors from theme-* like .alert does
+        var content = ReadSource("src", "BootstrapBlazor", "Components", "Tag", "Tag.razor.scss");
+        Assert.Contains("color: var(--bs-theme-fg, inherit);", content);
+        Assert.Contains("background-color: var(--bs-theme-bg-subtle, transparent);", content);
+        Assert.Contains("border: 1px solid var(--bs-theme-border, transparent);", content);
+        Assert.DoesNotContain("--bs-alert-", content);
+    }
+
+    [Fact]
     public void Bundler_InputFiles_Exist()
     {
         var root = Path.Combine(GetProjectRoot(), "src", "BootstrapBlazor");

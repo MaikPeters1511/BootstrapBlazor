@@ -25,6 +25,7 @@
 ### Features
 * feat(Bootstrap): upgrade to v6.0.0-alpha.1 by @MaikPeters1511 in https://github.com/MaikPeters1511/BootstrapBlazor/pull/1
 * feat(Bootstrap): upgrade to v6.0.0-alpha.2
+* fix(Tag): `Color` shows again, the colors come from the theme of Bootstrap 6 like those of `Alert`
 * feat(PasswordStrength): new `PasswordStrength` component based on `bootstrap.Strength`: four segments and a text show the strength of a password field (`InputId`, `MinLength`, `ShowText`, `OnStrengthChanged`)
 * feat(Nav): new parameters `IsOverflow` and `OverflowText`: items that do not fit move into a "More" menu (based on the `NavOverflow` of Bootstrap 6)
 * feat(ScrollSpy): new `ScrollSpy` component based on `bootstrap.ScrollSpy`: highlights the matching link of a navigation while the content scrolls (`Target`, `TopMargin`, `RootMargin`, `IsSmoothScroll`, `OnActivate`, `RefreshAsync`)
