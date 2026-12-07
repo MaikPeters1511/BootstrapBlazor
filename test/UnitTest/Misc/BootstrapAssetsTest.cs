@@ -633,6 +633,33 @@ public class BootstrapAssetsTest
         Assert.NotEqual("white", value);
     }
 
+    [Theory]
+    [InlineData(@":root, \[data-bs-theme='light'\]")]
+    [InlineData(@"\[data-bs-theme='dark'\]")]
+    public void Motronic_InfoTextReadableOnSubtle(string selector)
+    {
+        // the theme makes info purple, without --bs-info-fg the text keeps the cyan of Bootstrap (contrast 2.7 on the light purple)
+        var css = ReadSource("src", "BootstrapBlazor", "wwwroot", "css", "motronic.min.css");
+        var block = Regex.Match(css, $@"{selector}\s*\{{([^}}]*)\}}").Groups[1].Value;
+
+        double Luminance(string token)
+        {
+            var match = Regex.Match(block, $@"--bs-{token}:\s*#([0-9a-fA-F]{{6}});");
+            Assert.True(match.Success, $"--bs-{token} is not set");
+            double Channel(int index)
+            {
+                var value = Convert.ToInt32(match.Groups[1].Value.Substring(index, 2), 16) / 255d;
+                return value <= 0.03928 ? value / 12.92 : Math.Pow((value + 0.055) / 1.055, 2.4);
+            }
+            return 0.2126 * Channel(0) + 0.7152 * Channel(2) + 0.0722 * Channel(4);
+        }
+
+        var text = Luminance("info-fg");
+        var background = Luminance("info-bg-subtle");
+        var contrast = (Math.Max(text, background) + 0.05) / (Math.Min(text, background) + 0.05);
+        Assert.True(contrast >= 4.5, $"contrast {contrast:F1}");
+    }
+
     [Fact]
     public void MenuJs_ExpandAll_ShowsCollapse()
     {

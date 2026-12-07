@@ -517,5 +517,5 @@ Quelle: `https://getbootstrap.com/docs/6.0/getting-started/install/` und die Sei
 | ID | Task | Prio | Aufwand |
 | --- | --- | --- | --- |
 | I1 | ~~`Tag` hat seit der Migration auf Bootstrap 6 keine Hintergrund- und Textfarbe: `--bs-alert-bg` gibt es nur auf `.alert`, `Tag` rendert `tag theme-*`~~ erledigt 2026-12-07: Farben aus `--bs-theme-*` wie bei `.alert` | P2 | S |
-| I2 | Motronic-Theme: `--bs-info-fg` ist Cyan, `--bs-info-bg` violett (z. B. Text und Segmente der Passwortstärke; `Tag` mit `Color.Info` hat im hellen Design nur Kontrast 2,7) | P4 | S |
+| I2 | ~~Motronic-Theme: `--bs-info-fg` ist Cyan, `--bs-info-bg` violett~~ erledigt 2026-12-07: `info` durchgängig violett, Kontrast von `Tag` 6,5 (hell) und 7,7 (dunkel) | P4 | S |
 | I3 | Neue Bausteine prüfen: `.dialog-2xl`, `.collapse-instant`, `data-bs-hash` für Tabs und Collapse, `Combobox` | P4 | M |
