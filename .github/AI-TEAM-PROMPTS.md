@@ -1,6 +1,6 @@
 # BootstrapBlazor AI 协作提示词模板
 
-本文提供开发、测试和审查任务的提示词示例。按需复制并替换方括号内容；具体任务要求优先于模板中的可选项。仓库通用约定见 `AGENTS.md` 和 `.github/copilot-instructions.md`。
+本文提供开发、测试和审查任务的提示词示例。按需复制并替换方括号内容，具体任务要求优先于模板中的可选项。仓库通用约定见根 [AGENTS.md](../AGENTS.md)。
 
 ## 小改动或 Bug 修复
 
@@ -68,7 +68,7 @@
 
 ## 代码审查
 
-单独输入 `review`、`代码审查` 或 `审查代码` 时，按 `.github/copilot-instructions.md` 中的快捷审查流程执行。
+单独输入 `review`、`代码审查` 或 `审查代码`，或在 Copilot CLI 中使用 `/bb-review`，按 `.agents/skills/bb-review/SKILL.md` 中的快捷审查流程执行。内置 `/review` 与该流程不同。
 
 ```text
 审查 [PR、分支、commit 范围或工作区改动]。

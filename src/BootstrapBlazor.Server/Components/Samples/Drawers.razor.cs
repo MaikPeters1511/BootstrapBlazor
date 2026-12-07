@@ -1,4 +1,4 @@
-﻿// Licensed to the .NET Foundation under one or more agreements.
+// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the Apache 2.0 License
 // See the LICENSE file in the project root for more information.
 // Maintainer: Argo Zhang(argo@live.ca) Website: https://www.blazor.zone
@@ -12,6 +12,9 @@ public sealed partial class Drawers
 {
     [Inject, NotNull]
     private DrawerService? DrawerService { get; set; }
+
+    [Inject, NotNull]
+    private DialogService? DialogService { get; set; }
 
     private bool IsOpen { get; set; }
 
@@ -64,10 +67,25 @@ public sealed partial class Drawers
     private async Task DrawerServiceShow() => await DrawerService.Show(new DrawerOption()
     {
         Placement = Placement.Right,
-        ChildContent = builder => builder.AddContent(0, "Test"),
+        ChildContent = RenderDrawerContent,
         ShowBackdrop = true,
         AllowResize = true,
         IsBackdrop = true,
         Width = "50%"
+    });
+
+    private Task OpenDialogDrawerAsync() => DrawerService.Show(new DrawerOption
+    {
+        Placement = Placement.Right,
+        Width = "50%",
+        IsBackdrop = true,
+        ChildContent = dialogDrawerContent
+    });
+
+    private Task OpenDialogAsync() => DialogService.Show(new DialogOption
+    {
+        Title = Localizer["DrawerDialogModalTitle"],
+        Size = Size.Medium,
+        BodyTemplate = builder => builder.AddContent(0, Localizer["DrawerDialogModalContent"].Value)
     });
 }

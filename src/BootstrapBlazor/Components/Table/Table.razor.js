@@ -27,14 +27,7 @@ export async function reset(id) {
         return;
     }
 
-    if (table.minWidthObserver) {
-        table.minWidthObserver.disconnect();
-        table.minWidthObserver = null;
-    }
-    if (table.minWidthRaf) {
-        cancelAnimationFrame(table.minWidthRaf);
-        table.minWidthRaf = null;
-    }
+    destroyTable(table);
     table.autoColumns = [];
 
     table.columns = [];
@@ -179,14 +172,14 @@ const destroyTable = table => {
         }
 
         if (table.options.enableKeyboardNavigationCell === true && table.isExcel) {
-            EventHandler.off(table.element, 'keydown')
+            EventHandler.off(table.el, 'keydown')
         }
 
         disposeColumnDrag(table.columns)
         disposeDragColumns(table.dragColumns)
 
-        if (table.element) {
-            EventHandler.off(table.element, 'click', '.col-copy');
+        if (table.el) {
+            EventHandler.off(table.el, 'click', '.col-copy');
         }
 
         if (table.handlers.setResizeHandler) {
@@ -1126,6 +1119,7 @@ export async function updateTableState(id, options) {
     const table = Data.get(id)
     if (table) {
         table.options.tableName = options.tableName;
+        table.options.columnStates = options.columnStates;
 
         if (options.resetTable) {
             await reset(id);
@@ -1184,10 +1178,9 @@ const resetColumns = (table, options) => {
     setResizeListener(table);
     setColSize(table, options);
 
-    const { columnStates, allowDragColumn } = options;
+    const { allowDragColumn } = options;
     const { options: { tableName } } = table;
     if (tableName) {
-        table.options.columnStates = columnStates;
         saveColumnStateToLocalstorage(table);
     }
 
@@ -1201,10 +1194,11 @@ const setColSize = (table, options) => {
         return;
     }
     const headerCollection = [...table.tables[0].querySelectorAll('thead > tr > th')];
+    const colgroups = table.tables.map(t => t.querySelectorAll('colgroup col'));
     const columnMinWidth = table.options.columnMinWidth || 0;
     const autoColumns = [];
     options.columnStates.forEach(col => {
-        if (col.width != null || col.visible === false) {
+        if (col.visible === false) {
             return;
         }
         const th = headerCollection.find(i => i.getAttribute('data-bb-field') === col.name);
@@ -1212,6 +1206,15 @@ const setColSize = (table, options) => {
             return;
         }
         const colIndex = headerCollection.indexOf(th);
+        colgroups.forEach(cols => {
+            const colEl = cols[colIndex];
+            if (colEl) {
+                colEl.style.width = col.width > 0 ? `${col.width}px` : '';
+            }
+        });
+        if (col.width != null) {
+            return;
+        }
         const minWidth = Math.max(getCellWidth(th) + getHeaderIconsWidth(th), getColumnMaxCellWidth(table, colIndex), columnMinWidth) | 0;
         autoColumns.push({ colIndex, minWidth });
     });

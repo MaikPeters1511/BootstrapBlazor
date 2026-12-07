@@ -528,3 +528,19 @@ Quelle: `https://getbootstrap.com/docs/6.0/getting-started/install/` und die Sei
 | `.collapse-instant` | Wirkt nur auf dem `.collapse`-Element. Von aussen gesetzt, entfernt Blazor die Klasse beim nächsten Rendern; `Collapse` hat keinen Parameter dafür | nur mit neuem Parameter nutzbar, optional (I4) |
 | `data-bs-hash` | `Tab` nutzt `bootstrap.Tab` nicht. Bei `Collapse` im Browser geprüft: Der Bereich öffnet sich, die Kopfzeile bleibt `collapsed`, weil BB davon nichts erfährt. Ausserdem sind die IDs erzeugt (`bb_…`) und taugen nicht für Links | nicht verwenden; Links auf Bereiche wären eine eigene BB-Funktion |
 | `Combobox` (ersetzt auch `Chips`) | Weiter reines JavaScript mit versteckten Feldern; mehrere Werte werden jetzt als einzelne Formularfelder gesendet | wie in G15: BB `Select`, `AutoComplete`, `MultiSelect` behalten |
+
+---
+
+## J – Hauptrepo übernommen, Version 11.2 (2026-12-07)
+
+`upstream/main` (`db3a7db7f`, 100 Commits seit 2026-11-14) ist in den Fork gemergt, 18 Dateien mit Konflikten.
+
+**Entscheidungen beim Zusammenführen:**
+- **`Modal`:** Das Hauptrepo legt sein Bootstrap-5-Modal in einen nativen `<dialog class="bb-modal-host">`, um im Vollbild sichtbar zu bleiben. Der Fork rendert schon native Dialoge und behält seine Fassung. Übernommen ist `setModalOverlay`: Toasts und Meldungen wandern in den offenen Dialog (im Browser geprüft).
+- **`Menu`, `Switch`, `Drawer`, `Layout`:** neue Funktionen übernommen, Klassen auf `bb-menu`, `bb-submenu`, `bb-menu-text`, `bb-switch*`, `bb-drawer*` umgestellt, auch in `menu-popup.js`.
+- **`AutoComplete`:** Die Regel `.row > &` (Ausgleich des Spalten-Paddings) entfällt, seit alpha.2 haben Spalten keines.
+- **`fullscreen.js`, `menu-popup.js`:** nutzen `modules/bootstrap.js` statt `window.bootstrap`.
+- **Demo:** neue Zeilen auf Bootstrap-6-Klassen und die Abstandsskala aus G5 umgestellt; Tests des Hauptrepos auf die Klassennamen des Forks angepasst.
+- **CHANGELOG:** Aufbau des Hauptrepos übernommen, die Einträge des Forks stehen darunter unter „Unreleased“.
+
+**Nicht geprüft:** echtes Vollbild (braucht eine Nutzeraktion), HikVision/MediaMTX, DockView, Download grosser Dateien, die Beispiele mit externen Diensten (AzureOpenAI, Translator).

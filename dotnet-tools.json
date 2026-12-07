@@ -10,9 +10,16 @@
       "rollForward": false
     },
     "bootstrapblazor.llmsdocsgenerator": {
-      "version": "11.0.0",
+      "version": "11.0.5",
       "commands": [
         "llms-docs"
+      ],
+      "rollForward": false
+    },
+    "bootstrapblazor.mediamtx.cli": {
+      "version": "11.0.5",
+      "commands": [
+        "bb-mediamtx"
       ],
       "rollForward": false
     }

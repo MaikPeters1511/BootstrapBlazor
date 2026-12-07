@@ -1,6 +1,7 @@
 import Data from "../../modules/data.js"
 import EventHandler from "../../modules/event-handler.js"
 import bootstrap from "../../modules/bootstrap.js"
+import { setModalOverlay } from "../../modules/fullscreen.js"
 
 export function init(id, invoke, shownCallback, closeCallback) {
     const el = document.getElementById(id)
@@ -15,12 +16,15 @@ export function init(id, invoke, shownCallback, closeCallback) {
     }
     Data.set(id, modal)
 
-    EventHandler.on(el, 'shown.bs.dialog', () => {
+    EventHandler.on(el, 'shown.bs.dialog', e => {
+        // an open dialog is in the top layer: toasts and messages move into it to stay visible
+        setModalOverlay(e.target, true)
         modal.focusDialog()
         invoke.invokeMethodAsync(shownCallback)
     })
     EventHandler.on(el, 'hidden.bs.dialog', e => {
         e.stopPropagation();
+        setModalOverlay(e.target, false)
         invoke.invokeMethodAsync(closeCallback)
     })
     EventHandler.on(window, 'popstate', modal.pop)
@@ -122,6 +126,7 @@ export function dispose(id) {
         EventHandler.off(window, 'popstate', modal.pop)
 
         modal.getDialogs().forEach(dialog => {
+            setModalOverlay(dialog, false)
             const instance = bootstrap.Dialog.getInstance(dialog)
             if (instance) {
                 // close without animation and release the scroll lock
